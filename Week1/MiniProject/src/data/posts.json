@@ -1,0 +1,114 @@
+[
+  {
+    "id": "post-1",
+    "title": "Architecting Sub-100ms Real-Time Lobbies with Socket.io",
+    "category": "Real-Time",
+    "author": "Aarti Singh",
+    "date": "2026-11-18",
+    "readTime": 6,
+    "featured": true,
+    "excerpt": "How room-scoped WebSocket events, optimistic UI updates, and server-authoritative timers keep collaborative hangout lobbies synchronized without race conditions.",
+    "content": [
+      "When building collaborative web applications like group decision rooms or synchronized Pomodoro timers, standard HTTP polling quickly hits latency and bandwidth limits. Socket.io enables persistent, bidirectional channels with room-level isolation.",
+      "To keep state consistent across clients, treat the server as the single source of truth for voting deadlines and timer ticks. Clients emit intent events (such as casting a vote or joining a 6-character lobby code), while the server validates and broadcasts compact state deltas.",
+      "Combining optimistic local UI feedback with debounced state reconciliation gives users near-instant responsiveness while preventing stale updates on flaky mobile connections."
+    ],
+    "tags": ["Socket.io", "WebSockets", "Node.js", "Real-Time"]
+  },
+  {
+    "id": "post-2",
+    "title": "Designing Dual Authentication: OAuth 2.0 + 6-Digit OTP Verification",
+    "category": "Backend & APIs",
+    "author": "Aarti Singh",
+    "date": "2026-11-04",
+    "readTime": 7,
+    "featured": false,
+    "excerpt": "Combining social sign-in via Google and GitHub with email OTP verification, bcrypt password hashing, and short-lived JWT sessions.",
+    "content": [
+      "Modern full-stack apps often need both frictionless social login and traditional email credentials. Supporting both safely requires normalizing user identities under a single account record keyed by verified email.",
+      "For credential registration, generating a time-bound 6-digit OTP via Nodemailer ensures email ownership before activating an account. Passwords are salted and hashed with bcrypt before persistence.",
+      "On login, issuing scoped JWT tokens alongside HTTP-only cookie options protects API routes cleanly while keeping frontend state lightweight."
+    ],
+    "tags": ["OAuth 2.0", "JWT", "Express.js", "Security"]
+  },
+  {
+    "id": "post-3",
+    "title": "Composable React UI: Thinking in Props, State, and Derived Data",
+    "category": "React & UI",
+    "author": "Aarti Singh",
+    "date": "2026-10-22",
+    "readTime": 5,
+    "featured": false,
+    "excerpt": "Practical patterns for keeping React components small, avoiding redundant state with useMemo, and structuring reusable cards and filter toolbars.",
+    "content": [
+      "One of the most common pitfalls in growing React apps is duplicating derived lists in separate state variables. Filtered posts, active counts, and sort orders are best computed directly from source data and filter criteria using useMemo.",
+      "By keeping state minimal — storing only the search query, selected category, and active tag — your UI stays predictable and immune to synchronization bugs.",
+      "Clean prop contracts let components like PostCard and SearchFilterBar remain decoupled from how data is fetched or persisted."
+    ],
+    "tags": ["React", "State Management", "UI Architecture", "Hooks"]
+  },
+  {
+    "id": "post-4",
+    "title": "Zero-Cron Cleanup with Native MongoDB TTL Indexes",
+    "category": "Databases",
+    "author": "Aarti Singh",
+    "date": "2026-10-08",
+    "readTime": 4,
+    "featured": false,
+    "excerpt": "Automating ephemeral room and OTP document expiration in MongoDB Atlas without maintaining external scheduled worker processes.",
+    "content": [
+      "Temporary resources like 24-hour hangout rooms, expired OTP codes, and transient session records clutter collections if left unmanaged. Instead of running external cron jobs, MongoDB TTL (Time-To-Live) indexes handle expiration natively.",
+      "By creating an index on an expiresAt Date field with expireAfterSeconds set to 0, MongoDB's background thread removes documents automatically once their timestamp passes.",
+      "This simplifies deployment architecture, cuts operational overhead, and keeps query indexes lean."
+    ],
+    "tags": ["MongoDB", "TTL Indexes", "Backend", "Atlas"]
+  },
+  {
+    "id": "post-5",
+    "title": "Digitizing Campus Workflows with OCR and Automated PDFs",
+    "category": "Backend & APIs",
+    "author": "Aarti Singh",
+    "date": "2026-09-25",
+    "readTime": 6,
+    "featured": false,
+    "excerpt": "Lessons from building CamPass: integrating Tesseract.js for document verification, admin approval queues, and searchable paginated tables.",
+    "content": [
+      "Paper-based college processes create long queues and manual data entry errors. Replacing them with a digital workflow starts by identifying the exact verification checkpoints administrators rely on.",
+      "Using Tesseract.js enables client or server-side OCR extraction from uploaded Aadhaar documents, pre-filling form fields and flagging mismatches before submission.",
+      "Pairing server-side pagination, multi-column sorting, and search filters keeps admin dashboards responsive even as thousands of student applications accumulate."
+    ],
+    "tags": ["Tesseract.js", "OCR", "MERN", "PDF"]
+  },
+  {
+    "id": "post-6",
+    "title": "Finding Fair Group Meeting Spots with Centroid Midpoint Math",
+    "category": "Real-Time",
+    "author": "Aarti Singh",
+    "date": "2026-09-10",
+    "readTime": 5,
+    "featured": false,
+    "excerpt": "Aggregating N-member geographic coordinates into a fair centroid and ranking nearby venues across three distance tiers using Geoapify.",
+    "content": [
+      "When friends join a hangout from different neighborhoods across Mumbai or Thane, picking a venue near just one person feels unfair. Converting each participant's latitude and longitude into 3D Cartesian vectors before averaging avoids distortion.",
+      "Once the midpoint coordinate is projected back to geographic coordinates, querying the Geoapify Places API surfaces cafes, theaters, and parks around the shared center.",
+      "Grouping results into 3 proximity tiers helps squads balance travel time with venue ratings during live voting rounds."
+    ],
+    "tags": ["Algorithms", "Geoapify", "Node.js", "Maps"]
+  },
+  {
+    "id": "post-7",
+    "title": "Responsive CSS Grid Layouts Without Heavy Utility Frameworks",
+    "category": "React & UI",
+    "author": "Aarti Singh",
+    "date": "2026-08-29",
+    "readTime": 4,
+    "featured": false,
+    "excerpt": "Using CSS custom properties, clamp() typography, and auto-fill grids to ship fast, accessible layouts that adapt seamlessly across viewports.",
+    "content": [
+      "CSS Grid's repeat(auto-fill, minmax(290px, 1fr)) pattern eliminates brittle media-query breakpoints for card galleries while maintaining consistent gutters.",
+      "Combined with fluid clamp() headings and CSS custom properties for light/dark theming, you get maintainable stylesheets with near-zero runtime overhead.",
+      "Adding keyboard focus rings and high-contrast badges ensures the layout stays usable for every reader."
+    ],
+    "tags": ["CSS3", "Responsive Design", "Grid", "Accessibility"]
+  }
+]
