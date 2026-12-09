@@ -5,6 +5,11 @@ node_modules/
 .env
 .env.local
 
+# Uploaded runtime assets
+Week3/Assignment2/server/uploads/*
+!Week3/Assignment2/server/uploads/.gitkeep
+Week3/Assignment2/server/data/images.json
+
 # Build outputs & logs
 dist/
 *.log
